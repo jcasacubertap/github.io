@@ -209,6 +209,42 @@
     .research-item h3 { font-family: "Computer Modern Serif", "EB Garamond", Georgia, serif; font-size: 1.4rem; font-weight: 500; margin-bottom: 0.5rem; color: var(--text); }
     .research-item p { font-family: "Computer Modern Serif", "EB Garamond", Georgia, serif; font-size: 1.2rem; line-height: 1.8; color: var(--muted); }
 
+    /* ── EVIDENCE OF TRANSITION DELAY ── */
+    .ev { --ev-on: #c8460a; }
+    .ev-figure { display: grid; grid-template-columns: 64% 36%; max-width: 68rem; font-family: "Computer Modern Serif", "EB Garamond", Georgia, serif; }
+    .ev-figure > svg { grid-column: 1 / -1; display: block; width: 100%; height: auto; overflow: visible; }
+    .ev-figure text { font-family: inherit; font-size: 19px; fill: var(--text); }
+    .ev-figure .ev-gain { font-size: 21px; fill: #1d0d05; }
+    .ev-air { fill: none; stroke: #7fa3d6; stroke-width: 1.3; stroke-opacity: 0.55; stroke-linecap: round; }
+    .ev-puff { stroke: #8dbbff; stroke-width: 3; stroke-opacity: 0.95; stroke-dasharray: 70 430; animation: ev-air 4s linear infinite; }
+    @keyframes ev-air { from { stroke-dashoffset: 500; } to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .ev-puff { animation: none; stroke-opacity: 0; } }
+    .ev-word { font-style: italic; }
+    .ev-figure .ev-word { font-size: 24px; fill: #1d0d05; }
+    .ev-figure .ev-word.on { fill: #fff; }
+    .ev-mark { fill: #1a1a1a; stroke: #fff; stroke-width: 2; }
+    .ev-mark.on { fill: #10182a; }
+    .ev-shift { stroke: #10182a; stroke-width: 3; fill: none; }
+    .ev-lines-m { display: none; }
+    .ev-zoom { stroke: #c99a2e; stroke-width: 1.5; fill: none; }
+    .ev-video { grid-column: 2; margin-top: -27.27%; position: relative; align-self: start; border: 1.5px solid #c99a2e; box-shadow: 0 14px 34px rgba(15,25,45,0.22); }
+    .ev-video video { display: block; width: 100%; height: auto; aspect-ratio: 1220 / 686; background: #fff; }
+    .ev-figure figcaption { grid-column: 1; grid-row: 2; padding: 1.5rem 3rem 0 0; font-size: 1.2rem; line-height: 1.7; color: var(--muted); }
+    .ev-figure figcaption strong { color: var(--accent); font-weight: 500; }
+    .ev-title { font-family: "Computer Modern Serif", "EB Garamond", Georgia, serif; font-weight: 400; font-size: 2.1rem; line-height: 1.2; color: var(--text); margin-bottom: 0.5rem; }
+    .ev-lead { font-family: "Computer Modern Serif", "EB Garamond", Georgia, serif; max-width: 68rem; margin-bottom: 1.2rem; font-size: 1.5rem; line-height: 1.4; color: var(--muted); }
+    .ev-part { font-family: "Computer Modern Serif", "EB Garamond", Georgia, serif; display: flex; align-items: center; gap: 1.2rem; max-width: 68rem; margin-bottom: 1.2rem; font-size: 1.3rem; font-style: italic; line-height: 1.2; color: var(--accent); }
+    .ev-part::after { content: ""; flex: 1; height: 1px; background: #c99a2e; opacity: 0.5; }
+    .ev-part2 { margin-top: 4.5rem; }
+    .ev-intro { margin-bottom: 2.5rem; }
+    .ev-say { display: block; font-size: 1.3rem; line-height: 1.6; color: var(--text); }
+    .ev-gap { margin-top: 0.9rem; }
+    .ev-how { display: block; margin-top: 1rem; font-size: 1.1rem; line-height: 1.5; }
+    .ev-source { display: block; margin-top: 1rem; font-size: 1.1rem; color: var(--text); }
+    .ev-refs { list-style: none; margin: 0.2rem 0 0; padding: 0; font-size: 1rem; line-height: 1.5; }
+    .ev-refs li { margin-top: 0.3rem; }
+    .ev-how a, .ev-refs a { color: var(--accent); }
+
     /* ── PUBLICATIONS ── */
     .pub-list { display: flex; flex-direction: column; gap: 0; }
     .pub-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 3rem 1fr auto; gap: 1.5rem; align-items: start; }
@@ -263,6 +299,20 @@
     .pub-item { grid-template-columns: 2.5rem 1fr; }
     .pub-link { display: none; }
     .research-item { grid-template-columns: 1.5rem 1fr; }
+    .ev-figure { display: block; }
+    .ev-figure text { font-size: 27px; }
+    .ev-airlab { display: none; }
+    .ev-figure .ev-word { font-size: 34px; }
+    .ev-figure .ev-gain { font-size: 28px; }
+    .ev-title { font-size: 1.6rem; }
+    .ev-lead { font-size: 1.25rem; }
+    .ev-part2 { margin-top: 3rem; }
+    .ev-intro { margin-bottom: 2rem; }
+    .ev-say { font-size: 1.15rem; }
+    .ev-lines { display: none; }
+    .ev-lines-m { display: inline; stroke-width: 3; }
+    .ev-video { margin-top: 0; }
+    .ev-figure figcaption { padding: 1.2rem 0 0; font-size: 1.1rem; }
     .apodio-img { width: 100% !important; max-width: 100% !important; border-radius: 12px; }
   }
   </style>
@@ -327,6 +377,46 @@
   <!-- RESEARCH -->
   <section id="research" class="page-section">
     <h2 class="page-section-title">Research</h2>
+
+    <!-- EVIDENCE OF TRANSITION DELAY -->
+    <div id="evidence" class="ev">
+    <p class="ev-part">Scope</p>
+    <h3 class="ev-title">Novel wings with passive laminar flow control</h3>
+    <p class="ev-lead">A millimetre-sized relief can delay turbulence over swept wings.</p>
+    <figure class="ev-figure">
+      <svg viewBox="0 0 1100 490" role="img" aria-label="Swept wing with two infrared images in place. Without the aerodynamic relief the bright laminar region ends at 54% of the chord; with it, at 68%.">
+        <image href="evidence/wing.webp" width="1100" height="560"/>
+        <path class="ev-air" d="M0.9 445.8L8.6 444.5L16.2 443.2L23.9 442.0L31.5 440.7L39.2 439.5L46.9 438.3L54.6 437.1L62.4 435.9L70.1 434.8L77.9 433.7L85.7 432.7L93.5 431.8L101.3 430.8L109.2 430.0L117.1 429.2L125.0 428.5L132.9 427.9L140.9 427.4L148.7 426.5L156.5 425.4L164.3 424.3L172.1 423.3L180.0 422.4L187.8 421.4L195.7 420.5L203.5 419.6L211.4 418.7L219.3 417.9L227.2 417.1L235.1 416.3L243.0 415.5L250.9 414.8L258.8 414.1L266.8 413.4L274.7 412.7L282.6 412.1L290.6 411.5L298.5 410.9L306.5 410.3L314.4 409.8L322.4 409.3L330.3 408.8L338.3 408.4L346.2 407.9L354.2 407.5L362.2 407.1L370.1 406.8L378.1 406.5L386.0 406.2L394.0 405.9L402.0 405.6L409.9 405.4L417.9 405.2L425.8 405.1L433.8 404.9L441.7 404.8L449.7 404.7L457.6 404.7L465.6 404.7L473.5 404.7L481.4 404.7L489.3 404.7L497.2 404.8L505.1 404.9L513.0 405.1L520.9 405.3L528.8 405.5L536.7 405.7L544.6 405.9L552.4 406.2L560.3 406.6L568.1 406.9L575.9 407.3L583.7 407.7L591.5 408.1L599.3 408.6L607.1 409.1L614.9 409.6L622.6 410.1L630.3 410.7L638.1 411.3L645.8 412.0L653.5 412.6L661.1 413.3L668.8 414.1L676.5 413.8L684.2 413.3L691.9 412.9L699.6 412.4L707.3 412.0L715.0 411.5L722.7 411.1L730.4 410.6L738.1 410.2L745.8 409.7L753.5 409.3L761.2 408.8L768.9 408.4L776.6 407.9L784.2 407.5L791.9 407.0L799.6 406.6L807.3 406.1L814.9 405.7L822.6 405.2"/><path class="ev-air ev-puff" style="animation-delay:-0.0s" d="M0.9 445.8L8.6 444.5L16.2 443.2L23.9 442.0L31.5 440.7L39.2 439.5L46.9 438.3L54.6 437.1L62.4 435.9L70.1 434.8L77.9 433.7L85.7 432.7L93.5 431.8L101.3 430.8L109.2 430.0L117.1 429.2L125.0 428.5L132.9 427.9L140.9 427.4L148.7 426.5L156.5 425.4L164.3 424.3L172.1 423.3L180.0 422.4L187.8 421.4L195.7 420.5L203.5 419.6L211.4 418.7L219.3 417.9L227.2 417.1L235.1 416.3L243.0 415.5L250.9 414.8L258.8 414.1L266.8 413.4L274.7 412.7L282.6 412.1L290.6 411.5L298.5 410.9L306.5 410.3L314.4 409.8L322.4 409.3L330.3 408.8L338.3 408.4L346.2 407.9L354.2 407.5L362.2 407.1L370.1 406.8L378.1 406.5L386.0 406.2L394.0 405.9L402.0 405.6L409.9 405.4L417.9 405.2L425.8 405.1L433.8 404.9L441.7 404.8L449.7 404.7L457.6 404.7L465.6 404.7L473.5 404.7L481.4 404.7L489.3 404.7L497.2 404.8L505.1 404.9L513.0 405.1L520.9 405.3L528.8 405.5L536.7 405.7L544.6 405.9L552.4 406.2L560.3 406.6L568.1 406.9L575.9 407.3L583.7 407.7L591.5 408.1L599.3 408.6L607.1 409.1L614.9 409.6L622.6 410.1L630.3 410.7L638.1 411.3L645.8 412.0L653.5 412.6L661.1 413.3L668.8 414.1L676.5 413.8L684.2 413.3L691.9 412.9L699.6 412.4L707.3 412.0L715.0 411.5L722.7 411.1L730.4 410.6L738.1 410.2L745.8 409.7L753.5 409.3L761.2 408.8L768.9 408.4L776.6 407.9L784.2 407.5L791.9 407.0L799.6 406.6L807.3 406.1L814.9 405.7L822.6 405.2"/><path class="ev-air" d="M3.3 279.9L10.7 279.5L18.2 279.1L25.6 278.7L33.1 278.3L40.5 277.9L47.9 277.5L55.4 277.1L62.8 276.7L70.2 276.3L77.7 275.9L85.1 275.4L92.5 275.0L99.9 274.6L107.3 274.2L114.7 273.8L122.2 273.4L129.6 273.0L137.0 272.6L144.4 272.2L151.7 271.6L159.1 270.9L166.3 270.0L173.6 269.1L180.8 268.0L188.1 266.9L195.3 265.8L202.5 264.6L209.7 263.4L216.9 262.1L224.1 260.9L231.4 259.6L238.6 258.3L245.8 257.1L253.1 255.8L260.3 254.6L267.6 253.4L274.8 252.2L282.1 251.0L289.4 249.9L296.7 248.8L304.0 247.7L311.3 246.8L318.7 245.8L326.0 244.9L333.4 244.1L340.8 243.4L348.1 242.7L355.5 242.2L363.0 241.7L370.3 240.8L377.6 239.8L385.0 238.8L392.3 237.8L399.7 236.8L407.1 235.9L414.4 235.0L421.8 234.2L429.2 233.3L436.6 232.5L444.0 231.8L451.3 231.0L458.7 230.3L466.1 229.6L473.5 228.9L480.9 228.3L488.3 227.7L495.7 227.1L503.1 226.5L510.6 226.0L518.0 225.5L525.4 225.0L532.8 224.6L540.2 224.2L547.6 223.8L555.0 223.4L562.4 223.1L569.8 222.7L577.1 222.5L584.5 222.2L591.9 222.0L599.3 221.8L606.7 221.6L614.1 221.4L621.4 221.3L628.8 221.2L636.1 221.2L643.5 221.1L650.8 221.1L658.2 221.1L665.5 221.2L672.8 221.3L680.1 221.4L687.4 221.5L694.7 221.7L702.0 221.9L709.3 222.1L716.6 222.4L723.8 222.7L731.1 223.0L738.3 223.4L745.5 223.7L752.7 224.2L759.9 224.6L767.1 225.1L774.3 225.6L781.4 226.1L788.6 226.7L795.7 227.3L802.8 227.9L809.9 228.6L817.0 229.3L824.1 230.0L831.1 230.7L838.2 231.5L845.2 232.3L852.2 233.2L859.3 232.9L866.5 232.6L873.7 232.2L880.9 231.8L888.1 231.4L895.2 231.0L902.4 230.6L909.6 230.2L916.8 229.8L923.9 229.4L931.1 229.0L938.3 228.6L945.4 228.2L952.6 227.8L959.8 227.4L966.9 227.0L974.1 226.7L981.2 226.3L988.4 225.9L995.5 225.5"/><path class="ev-air ev-puff" style="animation-delay:-1.3s" d="M3.3 279.9L10.7 279.5L18.2 279.1L25.6 278.7L33.1 278.3L40.5 277.9L47.9 277.5L55.4 277.1L62.8 276.7L70.2 276.3L77.7 275.9L85.1 275.4L92.5 275.0L99.9 274.6L107.3 274.2L114.7 273.8L122.2 273.4L129.6 273.0L137.0 272.6L144.4 272.2L151.7 271.6L159.1 270.9L166.3 270.0L173.6 269.1L180.8 268.0L188.1 266.9L195.3 265.8L202.5 264.6L209.7 263.4L216.9 262.1L224.1 260.9L231.4 259.6L238.6 258.3L245.8 257.1L253.1 255.8L260.3 254.6L267.6 253.4L274.8 252.2L282.1 251.0L289.4 249.9L296.7 248.8L304.0 247.7L311.3 246.8L318.7 245.8L326.0 244.9L333.4 244.1L340.8 243.4L348.1 242.7L355.5 242.2L363.0 241.7L370.3 240.8L377.6 239.8L385.0 238.8L392.3 237.8L399.7 236.8L407.1 235.9L414.4 235.0L421.8 234.2L429.2 233.3L436.6 232.5L444.0 231.8L451.3 231.0L458.7 230.3L466.1 229.6L473.5 228.9L480.9 228.3L488.3 227.7L495.7 227.1L503.1 226.5L510.6 226.0L518.0 225.5L525.4 225.0L532.8 224.6L540.2 224.2L547.6 223.8L555.0 223.4L562.4 223.1L569.8 222.7L577.1 222.5L584.5 222.2L591.9 222.0L599.3 221.8L606.7 221.6L614.1 221.4L621.4 221.3L628.8 221.2L636.1 221.2L643.5 221.1L650.8 221.1L658.2 221.1L665.5 221.2L672.8 221.3L680.1 221.4L687.4 221.5L694.7 221.7L702.0 221.9L709.3 222.1L716.6 222.4L723.8 222.7L731.1 223.0L738.3 223.4L745.5 223.7L752.7 224.2L759.9 224.6L767.1 225.1L774.3 225.6L781.4 226.1L788.6 226.7L795.7 227.3L802.8 227.9L809.9 228.6L817.0 229.3L824.1 230.0L831.1 230.7L838.2 231.5L845.2 232.3L852.2 233.2L859.3 232.9L866.5 232.6L873.7 232.2L880.9 231.8L888.1 231.4L895.2 231.0L902.4 230.6L909.6 230.2L916.8 229.8L923.9 229.4L931.1 229.0L938.3 228.6L945.4 228.2L952.6 227.8L959.8 227.4L966.9 227.0L974.1 226.7L981.2 226.3L988.4 225.9L995.5 225.5"/><path class="ev-air" d="M70.1 115.5L77.1 115.2L84.0 114.8L91.0 114.5L98.0 114.1L105.0 113.7L111.9 113.4L118.9 113.0L125.9 112.7L132.8 112.3L139.8 111.9L146.7 111.6L153.7 111.2L160.7 110.9L167.6 110.5L174.6 110.2L181.5 109.8L188.5 109.4L195.4 109.1L202.3 108.7L209.3 108.4L216.2 108.0L223.2 107.6L230.1 107.3L237.0 106.9L244.0 106.6L250.9 106.2L257.8 105.9L264.7 105.5L271.7 105.1L278.6 104.8L285.5 104.4L292.4 104.1L299.3 103.7L306.2 103.4L313.2 103.0L320.1 102.6L327.0 102.3L333.9 101.9L340.8 101.6L347.7 101.2L354.6 100.9L361.5 100.5L368.4 100.0L375.2 99.3L382.0 98.5L388.9 97.5L395.7 96.5L402.5 95.4L409.3 94.3L416.1 93.2L423.0 92.0L429.8 90.7L436.6 89.5L443.4 88.3L450.3 87.0L457.1 85.8L464.0 84.5L470.8 83.3L477.7 82.1L484.5 81.0L491.4 79.8L498.3 78.7L505.1 77.7L512.0 76.6L518.9 75.7L525.8 74.8L532.7 73.9L539.6 73.2L546.5 72.5L553.4 71.9L560.3 71.3L567.2 70.9L574.2 70.1L581.1 69.1L588.0 68.1L594.9 67.1L601.8 66.2L608.7 65.3L615.6 64.5L622.5 63.7L629.5 62.9L636.4 62.1L643.3 61.4L650.2 60.7L657.1 60.0L664.1 59.3L671.0 58.7L677.9 58.1L684.8 57.5L691.7 57.0L698.6 56.5L705.6 56.0L712.5 55.5L719.4 55.1L726.3 54.7L733.2 54.3L740.1 54.0L746.9 53.7L753.8 53.4L760.7 53.1L767.6 52.9L774.4 52.7L781.3 52.5L788.2 52.4L795.0 52.2L801.8 52.2L808.7 52.1L815.5 52.1L822.3 52.1L829.1 52.1L835.9 52.1L842.7 52.2L849.5 52.3L856.3 52.5L863.0 52.7L869.8 52.9L876.5 53.1L883.3 53.4L890.0 53.7L896.7 54.0L903.4 54.4L910.0 54.8L916.7 55.2L923.4 55.7L930.0 56.1L936.6 56.7L943.2 57.2L949.8 57.8L956.4 58.4L963.0 59.1L969.5 59.7L976.1 60.4L982.6 61.2L989.1 62.0L995.6 62.8L1002.0 63.6L1008.5 64.5L1014.9 65.4L1021.3 66.3L1028.0 66.1L1034.7 65.8L1041.4 65.4L1048.1 65.1L1054.8 64.7L1061.5 64.4L1068.2 64.1L1074.9 63.7L1081.6 63.4L1088.3 63.0L1095.0 62.7"/><path class="ev-air ev-puff" style="animation-delay:-2.6s" d="M70.1 115.5L77.1 115.2L84.0 114.8L91.0 114.5L98.0 114.1L105.0 113.7L111.9 113.4L118.9 113.0L125.9 112.7L132.8 112.3L139.8 111.9L146.7 111.6L153.7 111.2L160.7 110.9L167.6 110.5L174.6 110.2L181.5 109.8L188.5 109.4L195.4 109.1L202.3 108.7L209.3 108.4L216.2 108.0L223.2 107.6L230.1 107.3L237.0 106.9L244.0 106.6L250.9 106.2L257.8 105.9L264.7 105.5L271.7 105.1L278.6 104.8L285.5 104.4L292.4 104.1L299.3 103.7L306.2 103.4L313.2 103.0L320.1 102.6L327.0 102.3L333.9 101.9L340.8 101.6L347.7 101.2L354.6 100.9L361.5 100.5L368.4 100.0L375.2 99.3L382.0 98.5L388.9 97.5L395.7 96.5L402.5 95.4L409.3 94.3L416.1 93.2L423.0 92.0L429.8 90.7L436.6 89.5L443.4 88.3L450.3 87.0L457.1 85.8L464.0 84.5L470.8 83.3L477.7 82.1L484.5 81.0L491.4 79.8L498.3 78.7L505.1 77.7L512.0 76.6L518.9 75.7L525.8 74.8L532.7 73.9L539.6 73.2L546.5 72.5L553.4 71.9L560.3 71.3L567.2 70.9L574.2 70.1L581.1 69.1L588.0 68.1L594.9 67.1L601.8 66.2L608.7 65.3L615.6 64.5L622.5 63.7L629.5 62.9L636.4 62.1L643.3 61.4L650.2 60.7L657.1 60.0L664.1 59.3L671.0 58.7L677.9 58.1L684.8 57.5L691.7 57.0L698.6 56.5L705.6 56.0L712.5 55.5L719.4 55.1L726.3 54.7L733.2 54.3L740.1 54.0L746.9 53.7L753.8 53.4L760.7 53.1L767.6 52.9L774.4 52.7L781.3 52.5L788.2 52.4L795.0 52.2L801.8 52.2L808.7 52.1L815.5 52.1L822.3 52.1L829.1 52.1L835.9 52.1L842.7 52.2L849.5 52.3L856.3 52.5L863.0 52.7L869.8 52.9L876.5 53.1L883.3 53.4L890.0 53.7L896.7 54.0L903.4 54.4L910.0 54.8L916.7 55.2L923.4 55.7L930.0 56.1L936.6 56.7L943.2 57.2L949.8 57.8L956.4 58.4L963.0 59.1L969.5 59.7L976.1 60.4L982.6 61.2L989.1 62.0L995.6 62.8L1002.0 63.6L1008.5 64.5L1014.9 65.4L1021.3 66.3L1028.0 66.1L1034.7 65.8L1041.4 65.4L1048.1 65.1L1054.8 64.7L1061.5 64.4L1068.2 64.1L1074.9 63.7L1081.6 63.4L1088.3 63.0L1095.0 62.7"/><text class="ev-word " transform="translate(391.3 319.1) rotate(-4.8)" text-anchor="middle">laminar</text><text class="ev-word on" transform="translate(600.0 283.7) rotate(0.1)" text-anchor="middle">turbulent</text><text class="ev-word " transform="translate(533.9 204.6) rotate(-4.4)" text-anchor="middle">laminar</text><text class="ev-word on" transform="translate(845.4 162.7) rotate(4.4)" text-anchor="middle">turbulent</text>
+        <text class="ev-airlab" x="0" y="431.8">Air flow</text>
+        <text x="362.1" y="180.9" text-anchor="end">With aerodynamic relief</text>
+        <text x="149.7" y="355.5" text-anchor="end">Without</text>
+        <path class="ev-shift" d="M683.9 127.6v30M683.9 142.6L686.7 142.6L689.4 142.5L692.2 142.4L694.9 142.4L697.7 142.3L700.4 142.3L703.2 142.2L705.9 142.2L708.7 142.1L711.4 142.1L714.1 142.1L716.9 142.0L719.6 142.0L722.4 142.0L725.1 142.0L727.8 142.0L730.6 142.0L733.3 142.0L736.0 142.0L738.8 142.0L741.5 142.0L744.2 142.0L747.0 142.0"/>
+        <path class="ev-shift" transform="translate(747.0 142.0) rotate(0.3)" d="M-9-7L0 0-9 7"/>
+        <text class="ev-gain" text-anchor="end" y="133.6"><tspan x="673.9">shifted</tspan><tspan x="673.9" dy="0.95em">transition</tspan></text>
+        <path class="ev-mark on" d="M760.9 133.2l9 9-9 9-9-9z"/><path class="ev-mark " d="M490.5 307.0l9 9-9 9-9-9z"/>
+        <path class="ev-zoom" d="M460.5 298.0h60v36h-60z"/>
+        <path class="ev-zoom ev-lines" d="M520.5 298.0L1100 382M460.5 334.0L704 382"/>
+        <path class="ev-zoom ev-lines-m" d="M520.5 334.0L1100 490M460.5 334.0L0 490"/>
+      </svg>
+      <div class="ev-video"><video muted loop playsinline preload="none" poster="evidence/dns-zoom.jpg" width="1220" height="686" aria-label="Direct numerical simulation of crossflow vortices breaking down into turbulence"><source src="evidence/dns-zoom.mp4" type="video/mp4" /></video></div>
+      <figcaption>
+        <span class="ev-say">Air friction is one of the main sources of aircraft drag. Where the flow over a wing stays laminar, friction drops sharply. This makes laminar flow technology (applicable to the swept wings and tail) a main route to <strong>substantial fuel savings</strong>.</span>
+        <span class="ev-say ev-gap">On swept wings, small vortices near the surface trigger turbulence early. During my doctoral research with colleagues from TU Delft’s Flow Control group, we showed that a smooth <strong>aerodynamic relief</strong> can <strong>significantly delay</strong> it, with no moving parts and no energy input.</span>
+        <span class="ev-how">Laminar flow is bright, turbulent flow is dark. Zoom: numerical simulation of the vortices breaking down into turbulence. Infrared images from Rius-Vidales et al., <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, recoloured and stretched along the span.</span>
+        <span class="ev-source">Sources</span>
+        <ul class="ev-refs">
+          <li><a href="https://doi.org/10.1017/jfm.2025.403" target="_blank" rel="noopener">Rius-Vidales et al. (2025), <em>J. Fluid Mech.</em> 1014, A35</a></li>
+          <li><a href="https://doi.org/10.1017/jfm.2025.11042" target="_blank" rel="noopener">Westerbeek et al. (2026), <em>J. Fluid Mech.</em> 1026, A43</a></li>
+          <li><a href="https://patents.google.com/patent/WO2024151166A1/en" target="_blank" rel="noopener">Kotsonis et al. (2024), <em>Aircraft surface</em>, patent application WO 2024/151166 A1</a></li>
+        </ul>
+      </figcaption>
+    </figure>
+    </div>
+
+    <!-- RESEARCH LINES -->
+    <p class="ev-part ev-part2">Scientific work</p>
+    <h3 class="ev-title">Research lines</h3>
+    <p class="ev-lead ev-intro">The research underpinning this scope is structured along five lines.</p>
     <div class="research-grid">
       <div class="research-item">
         <span class="research-item-num">I.</span>
@@ -661,6 +751,25 @@
   <footer>
     <p>© 2025 Jordi Casacuberta · TU Delft · Aerospace Engineering</p>
   </footer>
+
+  <script>
+    // Transition-delay evidence: play the simulations only while visible
+    (function () {
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var videos = document.querySelectorAll('#evidence video');
+      if (still || !('IntersectionObserver' in window)) {
+        videos.forEach(function (v) { v.controls = true; });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.play().catch(function () { e.target.controls = true; }); }
+            else { e.target.pause(); }
+          });
+        }, { threshold: 0.25 });
+        videos.forEach(function (v) { io.observe(v); });
+      }
+    })();
+  </script>
 
 </body>
 </html>
